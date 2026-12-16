@@ -7,6 +7,7 @@ import { WeekCard } from '../components/WeekCard';
 /** Level 1: choose a type, then that type’s weeks in chronological order. */
 export function ArchivePage({ typeId }: { typeId: string }) {
   const type = typeById(typeId)!;
+  const twins = typeId === 'computational-design' ? import.meta.env.BASE_URL + 'digital-twins/' : null;
   const list = weeksOfType(typeId);
   const weekNumbers = [...new Set(list.map(w => w.week))];
   const visibleProjects = projects.filter(p => list.some(w => w.projects?.includes(p.id)));
@@ -59,6 +60,7 @@ export function ArchivePage({ typeId }: { typeId: string }) {
                 <span className="mono muted">{formatWeek(number)}</span>
               </a>
             ))}
+            {twins && <a href={twins} className="week-row"><span className="mono muted">Digital Twins</span></a>}
           </nav>
           {visibleProjects.length > 0 && (
             <section className="side-projects">
@@ -88,12 +90,21 @@ export function ArchivePage({ typeId }: { typeId: string }) {
               {list.map((w) => (
                 <WeekCard key={w.path} week={w} id={list.find(x => x.week === w.week) === w ? `week-${w.week}` : undefined} />
               ))}
+              {twins && (
+                <article className="card">
+                  <div className="card-top"><span className="mono muted">Digital Twins · CoLex</span></div>
+                  <img className="card-cover" src={twins + 'media/unity-hud-approved.png'} alt="Mammoth on the mountain trail" loading="lazy" />
+                  <h3 className="card-title"><a href={twins}>Journals 07–14 · The Last Bag of Acorns</a></h3>
+                  <p className="card-summary">Three players control a mammoth in Unity using body movements tracked with MediaPipe.</p>
+                  <a className="card-open" href={twins}>Read journals →</a>
+                </article>
+              )}
             </div>
           )}
           {list.length > 0 && (
             <div className="archive-foot mono muted">
-              <span>{list.length} journal records</span>
-              <Link to={`/${type.id}/print`}>Print all {type.short} records →</Link>
+              <span>{list.length + (twins ? 8 : 0)} journal records</span>
+              <Link to={`/${type.id}/print`}>{twins ? 'Print journals 01–06' : 'Print all ' + type.short + ' records'} →</Link>
             </div>
           )}
         </main>

@@ -1,0 +1,22 @@
+Normal-speed deterministic editor input; no persisted scores.
+PASS intro → rules, no collisions
+PASS tutorial: real speed, steering, jump and grab conditions completed
+PASS countdown clock remains zero
+PASS pause freezes time and position
+PASS resume countdown
+PASS normal surface has no hidden uphill slowdown
+distance=0.7, terrain=Normal, world=(-5.67, -4.42, 90.70)
+PASS ice speed multiplier = 1.3
+PASS visible mud speed multiplier = 0.45
+distance=100.0, terrain=Mud, world=(15.45, 20.70, 192.37)
+distance=200.2, terrain=Mud, world=(4.43, 29.00, 294.86)
+distance=300.3, terrain=Ice, world=(48.78, 13.93, 397.36)
+distance=400.0, terrain=Ice, world=(11.40, -20.36, 499.39)
+distance=500.2, terrain=Normal, world=(4.23, -67.57, 601.90)
+PASS reached finish by controller movement
+PASS results board delay 1.23s
+PASS results: time=47.11, acorns=12, hits=1, clears=5, misses=2, root/surface max error=0.0000
+PASS play-again reset; FULL_RUN_OK
+PASS optional practice roles / no-player ready / tracking-loss and restore UI / home return. Simulated inputs only.
+
+Recording: 1814 captured frames / 1814 requests; 132.56 seconds. Continuous Unity render capture, simulated editor inputs; no microphone or game audio recorded.
